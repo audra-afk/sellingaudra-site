@@ -1,2 +1,7 @@
 [build]
-  publish = "."
+  # Copy only the public pages into dist, so server files are never served
+  command = "rm -rf dist && mkdir dist && tar --exclude=./dist --exclude=./node_modules --exclude=./netlify --exclude=./.git --exclude=./.netlify --exclude=./package.json --exclude=./package-lock.json --exclude=./netlify.toml --exclude=./.gitignore -cf - . | tar -xf - -C dist"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
